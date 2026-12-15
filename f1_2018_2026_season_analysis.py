@@ -101,7 +101,7 @@ driver_season = data.groupby(["season", "driver"]).agg(
 team_season = data.groupby(["season", "team"])["total"].sum() / data.groupby(["season", "team"])["round"].nunique() #average points per race for teams divided by the number of races
 #lines up last season with this season (2026)
 prev = driver_season[["season", "driver", "ppr"]].rename(columns={"ppr": "driver_prev"})
-prev["season"] += 1 # relabels 2025 results as inputs for 2025
+prev["season"] += 1 # relabels 2025 results as inputs for 2026
 model_data = driver_season.merge(prev, on=["season", "driver"], how="left") #aligns results with 2026 results
 model_data["team_prev"] = [team_season.get((s-1, t), 0) for s, t in zip(model_data.season, model_data.team)] #looking up previous season
 model_data["driver_prev"] = model_data["driver_prev"].fillna(0)   # rookies (no previous points)

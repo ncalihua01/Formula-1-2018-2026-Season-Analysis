@@ -63,7 +63,7 @@ data["team"] = data["team"].replace(renames)
 
 import plotly.express as px
 
-# Keep only the winner of each 2026 race
+# only the winner of each 2026 race
 winners = data[(data["season"] == 2026) & (data["finish"] == 1)]
 
 team_colors = {
@@ -73,7 +73,7 @@ team_colors = {
     "Red Bull": "#1E41FF",   # blue
 }
 
-# Draw the map; hover over a dot to see who won
+# draw the map; hover over a dot to see who won
 fig = px.scatter_geo(winners, lat="lat", lon="lon",
                      color="team",
                      color_discrete_map=team_colors,
@@ -84,7 +84,7 @@ fig = px.scatter_geo(winners, lat="lat", lon="lon",
 #centering title
 fig.update_layout(
     title_x=0.5,
-    title_xanchor="center"  # Ensures the text itself is centered on the 0.5 mark
+    title_xanchor="center" 
 )
 fig.update_traces(marker_size=10)   # bigger dots
 fig.show()
